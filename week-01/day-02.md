@@ -12,3 +12,11 @@
 ## To revise
 - Why `cd` has to be a builtin
 - fork, exec, wait
+
+## Process tree
+| Command | Meaning | Takeaway |
+|---|---|---|
+| `sleep 100 &` | Run a command in the background | The prompt returns immediately |
+| `ps -f` | List processes with PID and PPID | PPID is the parent's PID |
+| `ps -f --forest` | Show them as a tree | bash > bash > ps |
+| `exit` | Close the current shell | Returns to the parent shell |
