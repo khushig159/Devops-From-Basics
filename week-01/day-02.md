@@ -30,3 +30,8 @@
 | `getdents64` | Get the names inside a folder | |
 | `write(1, ...)` | Print to the screen | |
 | `ls -a` | Show all entries | Understood: includes hidden (dot) files |
+Why Linux is so widely used
+Free and open source: anyone can read, change and share the code.
+Reliable: servers can run for long periods without restarting.
+Easy to automate: almost everything can be done by command, so also by script.
+Flexible: it runs on tiny devices, Android phones (which use the Linux kernel), most cloud servers and supercomputers.
