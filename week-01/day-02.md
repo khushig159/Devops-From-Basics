@@ -20,3 +20,13 @@
 | `ps -f` | List processes with PID and PPID | PPID is the parent's PID |
 | `ps -f --forest` | Show them as a tree | bash > bash > ps |
 | `exit` | Close the current shell | Returns to the parent shell |
+
+## System calls (strace)
+| Command or call | Meaning | Takeaway |
+|---|---|---|
+| `strace -o /tmp/ls.txt ls` | Record the system calls of `ls` | Programs ask the kernel for everything |
+| `execve` | Load a program into a process | This is exec |
+| `openat` | Open a file or folder | |
+| `getdents64` | Get the names inside a folder | |
+| `write(1, ...)` | Print to the screen | |
+| `ls -a` | Show all entries | Understood: includes hidden (dot) files |
