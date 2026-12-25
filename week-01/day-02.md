@@ -35,3 +35,11 @@ Free and open source: anyone can read, change and share the code.
 Reliable: servers can run for long periods without restarting.
 Easy to automate: almost everything can be done by command, so also by script.
 Flexible: it runs on tiny devices, Android phones (which use the Linux kernel), most cloud servers and supercomputers.
+
+## File permissions
+| Command | Meaning | Takeaway |
+|---|---|---|
+| `ls -l` | Show permissions | Order: owner, group, others |
+| `chmod u+x` | Add execute for the owner | Only the owner changes |
+| `chmod u-wx` | Remove write and execute | `cat` still works with `r` |
+| `chmod u-r+x` | Remove read, add execute | A script needs `r` and `x` to run |
