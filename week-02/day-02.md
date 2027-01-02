@@ -82,3 +82,18 @@ CPU cache 1 ns, RAM 100 ns, SSD 100 us, hard disk 10 ms
 - `ls -l /proc/PID/fd` : files a program has open (look for "deleted")
 - `ps -p PID` : is it still running
 - `kill PID` : ask it to stop, which frees the space
+
+## SadServers: Bata (find a word in /proc/sys)
+- `grep --help | grep -i recurs` : find the option for searching folders
+- `grep -i -r "secret:" /proc/sys` : -i ignore capitals, -r search folders inside folders
+- `2>/dev/null` : hide error messages
+- `echo "word" > file` : write a word into a file
+- `md5sum file` : fingerprint of a file, to check it is exact
+- Permission denied: my user had no read permission on those files
+
+## SadServers: Oaxaca (close a file without killing the process)
+- `lsof file` : which process has the file open (PID and file descriptor)
+- `echo $$` : my shell's PID (it was the same one)
+- `exec 77>&-` : close file descriptor 77 in the current shell
+- Must be a builtin, because a child process cannot close its parent's files
+- Mistake: `77>$-` expanded to `77> himBHs` and gave Permission denied
