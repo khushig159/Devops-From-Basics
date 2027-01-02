@@ -97,3 +97,15 @@ CPU cache 1 ns, RAM 100 ns, SSD 100 us, hard disk 10 ms
 - `exec 77>&-` : close file descriptor 77 in the current shell
 - Must be a builtin, because a child process cannot close its parent's files
 - Mistake: `77>$-` expanded to `77> himBHs` and gave Permission denied
+
+## SadServers: Manhattan (Postgres would not start)
+- Symptom: could not insert a row
+- `postgresql` unit showed active (exited): only a wrapper running /bin/true
+- `systemctl status postgresql@14-main --no-pager` : the real service, failed
+- `journalctl -u postgresql@14-main --no-pager | tail -20` : data directory is /opt/pgdata/main
+- `df -h` : /opt/pgdata was 100% full
+- `ls -lah` and `du -sh /opt/pgdata/*` : large .bk files filled the disk
+- `lsof file` : checked nothing was using them
+- `rm` with exact file names (ask the owner first in a real job)
+- `systemctl restart postgresql@14-main`, then the test insert returned INSERT 0 1
+- Prevention: keep backups on another disk, delete old ones, alert at 80% disk
