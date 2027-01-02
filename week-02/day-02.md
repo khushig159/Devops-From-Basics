@@ -24,3 +24,25 @@
 - `task=tail,pid=51247` : who was killed
 - `anon-rss:204288kB` : about 200 MB in use
 - `CONSTRAINT_MEMCG` : the limit of its box (cgroup) was hit, not the whole laptop
+
+## Safe Bash
+- `set -e` : stop when a command fails
+- `set -u` : stop on a variable that doesn't exist
+- `set -o pipefail` : a pipe fails if any part of it fails (`set +o pipefail` switches it off)
+- Without pipefail, only the last command in a pipe decides success
+
+## Commands
+- `folder="backup"` then `$folder` : store a value, then use it
+- `sed -i '2i set -u' file` : insert a line as line 2
+- `sed -i 's/old/new/' file` : replace text (first match on each line)
+- `cat file` : show a file
+- `echo $?` : exit code (0 = success)
+- `cd folder` : change folder
+- `pwd` : show current folder
+- `wc -l` : count lines
+- `x=$(command)` : save a command's output in a variable
+- `nproc` : number of CPUs
+- `cut -d ' ' -f1 /proc/loadavg` : 1-minute load
+- `free -h | awk '/^Mem:/ {print $7}'` : available memory
+- `cp source destination` : copy a file
+- `bash script.sh` : run a script
