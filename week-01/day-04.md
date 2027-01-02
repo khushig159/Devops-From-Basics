@@ -72,3 +72,19 @@ WantedBy=multi-user.target
 | `chmod -x` | Fault: removes execute permission |
 | `sed -i 's/old/new/' file` | Edits the file itself; faults change `User` or `ExecStart` |
 | `sudo bash break.sh` | Runs the script as root |
+
+## Faults I debugged
+| Log showed | Cause | Fix |
+|---|---|---|
+| `status=203/EXEC` | `ExecStart` pointed to `heartbeet.sh` (typo) | Correct the path |
+| `status=217/USER` | `User=khushii`, no such user | Correct the user name |
+
+## Commands used to fix
+| Command | What it does |
+|---|---|
+| `sed -i 's/old/new/' file` | Replaces text inside the file |
+| `systemctl daemon-reload` | Rereads unit files |
+| `systemctl reset-failed NAME` | Clears the failed state and restart limit |
+| `systemctl restart NAME` | Starts the service again |
+| `systemctl is-active NAME` | Prints `active` or `failed` |
+| `id NAME` | Checks whether a user exists |
