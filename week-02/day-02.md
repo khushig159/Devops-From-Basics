@@ -46,3 +46,19 @@
 - `free -h | awk '/^Mem:/ {print $7}'` : available memory
 - `cp source destination` : copy a file
 - `bash script.sh` : run a script
+
+## CPU scheduling
+- The scheduler gives each task short turns on a CPU
+- Niceness: -20 (highest priority) to 19 (lowest), default 0
+- Result on one CPU: niceness 0 got 98.6%, niceness 19 got 1.4%
+- `taskset -c 0 cmd` : run only on CPU 0
+- `nice -n 19 cmd` : start with low priority
+- `renice -n 19 -p PID` : change a running process
+- `sleep 10` : wait 10 seconds
+- `ps -o pid,ni,psr,%cpu,comm -C yes` : ID, niceness, CPU number, CPU share of `yes`
+
+## Virtual memory
+- Each process has its own virtual addresses and its own page table
+- The page table translates virtual addresses to physical RAM
+- Memory is managed in pages (usually 4 KB)
+- Page fault: the page isn't ready, so the kernel pauses the process and fetches it
