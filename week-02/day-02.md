@@ -62,3 +62,23 @@
 - The page table translates virtual addresses to physical RAM
 - Memory is managed in pages (usually 4 KB)
 - Page fault: the page isn't ready, so the kernel pauses the process and fetches it
+
+## Memory speeds (rough)
+CPU cache 1 ns, RAM 100 ns, SSD 100 us, hard disk 10 ms
+
+## vmstat 1 5 (every 1 second, 5 times)
+- r: tasks running or waiting for CPU. b: blocked, usually on disk
+- si/so: swap in/out (constantly above 0 = thrashing)
+- id: CPU idle %. wa: CPU waiting for disk %
+- `ps aux --sort=-%mem | head` : top memory users
+
+## df vs du
+- df: space used on the whole disk. du: adds up visible files
+- A deleted file still open by a program uses space: df counts it, du does not
+- `dd if=/dev/zero of=big.log bs=1M count=500` : make a 500 MB file
+- `sleep 600 < big.log &` : hold the file open in the background
+- `df -BM .` / `du -sh .` : disk used in MB / size of this folder
+- `rm big.log` : delete the file's name
+- `ls -l /proc/PID/fd` : files a program has open (look for "deleted")
+- `ps -p PID` : is it still running
+- `kill PID` : ask it to stop, which frees the space
